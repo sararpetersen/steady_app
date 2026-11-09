@@ -4,6 +4,7 @@ import { X, ChevronDown, ChevronUp, Eye, EyeOff, LogOut, Trash2, Download, Uploa
 import { AnimatedCollapse } from "./AnimatedCollapse";
 import { IconButton } from "./ui/IconButton";
 import { useLang } from "../i18n/LangContext";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { markPendingPush } from "../lib/sync";
 import type { A11ySettings } from "./a11yTypes";
@@ -53,17 +54,19 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-function ToggleRow({ label, description, value, onChange }: {
-  label: string; description?: string; value: boolean; onChange: (v: boolean) => void;
+function ToggleRow({ label, description, value, onChange, disabled }: {
+  label: string; description?: string; value: boolean; onChange: (v: boolean) => void; disabled?: boolean;
 }) {
   return (
     <button
       onClick={() => onChange(!value)}
-      className="w-full flex items-center justify-between rounded-xl px-4 py-3 hover:opacity-85 border-2"
+      disabled={disabled}
+      className={`w-full flex items-center justify-between rounded-xl px-4 py-3 border-2 ${disabled ? "" : "hover:opacity-85"}`}
       style={{
         backgroundColor: value ? "var(--green-bg)" : "var(--surface-1)",
         borderColor: value ? "var(--primary)" : "transparent",
         transition: "all 0.15s",
+        cursor: disabled ? "default" : undefined,
       }}
       aria-pressed={value}
     >
@@ -431,6 +434,7 @@ export function SettingsPage({ settings, onChange, onClose, onResetOnboarding, o
   const privacyTrapRef = useFocusTrap<HTMLDivElement>(privacyOpen);
   const [importError, setImportError] = useState(false);
   const importInputRef = useRef<HTMLInputElement>(null);
+  const deviceReducesMotion = usePrefersReducedMotion();
   const update = (patch: Partial<A11ySettings>) => onChange({ ...settings, ...patch });
 
   const exportData = () => {
@@ -528,7 +532,13 @@ export function SettingsPage({ settings, onChange, onClose, onResetOnboarding, o
             { value: "spacious", label: s.lineSpacing.spacious },
           ]}
         />
-        <ToggleRow label={s.reduceMotion.label} description={s.reduceMotion.description} value={settings.reduceMotion} onChange={(v) => update({ reduceMotion: v })} />
+        <ToggleRow
+          label={s.reduceMotion.label}
+          description={deviceReducesMotion ? s.reduceMotion.deviceNote : s.reduceMotion.description}
+          value={settings.reduceMotion || deviceReducesMotion}
+          onChange={(v) => update({ reduceMotion: v })}
+          disabled={deviceReducesMotion}
+        />
         <ToggleRow label={s.highContrast.label} description={s.highContrast.description} value={settings.highContrast} onChange={(v) => update({ highContrast: v })} />
       </div>
 

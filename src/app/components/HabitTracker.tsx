@@ -312,11 +312,12 @@ export function HabitTracker() {
                 </div>
                 <textarea
                   value={editNote}
+                  ref={(el) => { if (el) { el.style.height = "auto"; el.style.height = `${el.scrollHeight}px`; } }}
                   onChange={(e) => setEditNote(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Escape") setEditingId(null); }}
                   placeholder={t.habits.notePlaceholder}
-                  rows={2}
-                  className="w-full bg-transparent text-foreground px-3 py-1.5 placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg resize-none"
+                  rows={1}
+                  className="w-full bg-transparent text-foreground px-3 py-1.5 placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg resize-none overflow-hidden"
                   style={{ fontSize: "0.9rem", lineHeight: 1.5 }}
                 />
               </div>

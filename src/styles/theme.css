@@ -351,3 +351,14 @@
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+/* Text fields already draw their own border, so a detached ring (2px offset) on top of it read as
+   two focus indicators. Here the ring sits flush against the border instead, with the border
+   switched to the same colour, so it reads as one 2px outline. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 1px solid var(--primary);
+  outline-offset: 0;
+  border-color: var(--primary);
+}

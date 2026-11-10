@@ -222,7 +222,7 @@ export function HabitTracker() {
             {editingId === habit.id ? (
               <div className="flex-1 min-w-0 flex items-center gap-2 p-1" style={{ flexBasis: 140 }}>
                 <input aria-label={t.habits.emojiLabel} value={editEmoji} onChange={(e) => setEditEmoji(e.target.value)} className="w-10 flex-shrink-0 bg-transparent text-center outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg" style={{ fontSize: "1.5rem" }} maxLength={2} />
-                <input autoFocus value={editName} onChange={(e) => setEditName(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) saveEdit(habit.id); if (e.key === "Escape") setEditingId(null); }} className="flex-1 min-w-0 bg-transparent text-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg" />
+                <input autoFocus value={editName} onChange={(e) => setEditName(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) saveEdit(habit.id); if (e.key === "Escape") setEditingId(null); }} className="flex-1 min-w-0 bg-transparent text-foreground px-3 py-1.5 outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg" />
               </div>
             ) : (
             <button
@@ -316,7 +316,7 @@ export function HabitTracker() {
                   onKeyDown={(e) => { if (e.key === "Escape") setEditingId(null); }}
                   placeholder={t.habits.notePlaceholder}
                   rows={2}
-                  className="w-full bg-transparent text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg resize-none"
+                  className="w-full bg-transparent text-foreground px-3 py-1.5 placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg resize-none"
                   style={{ fontSize: "0.9rem", lineHeight: 1.5 }}
                 />
               </div>

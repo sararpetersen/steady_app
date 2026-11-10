@@ -216,7 +216,7 @@ function SectionPanel({
               aria-label={t.routines.emojiLabel}
               value={editEmojiDraft}
               onChange={(event) => setEditEmojiDraft(event.target.value)}
-              className="w-9 flex-shrink-0 bg-transparent text-center outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg"
+              className="w-11 py-1.5 flex-shrink-0 bg-transparent text-center outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg"
               style={{ fontSize: "1.3rem" }}
               maxLength={2}
             />

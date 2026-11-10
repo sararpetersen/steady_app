@@ -221,7 +221,7 @@ export function HabitTracker() {
             {/* Main tap area */}
             {editingId === habit.id ? (
               <div className="flex-1 min-w-0 flex items-center gap-2 p-1" style={{ flexBasis: 140 }}>
-                <input aria-label={t.habits.emojiLabel} value={editEmoji} onChange={(e) => setEditEmoji(e.target.value)} className="w-10 flex-shrink-0 bg-transparent text-center outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg" style={{ fontSize: "1.5rem" }} maxLength={2} />
+                <input aria-label={t.habits.emojiLabel} value={editEmoji} onChange={(e) => setEditEmoji(e.target.value)} className="w-12 py-1.5 flex-shrink-0 bg-transparent text-center outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg" style={{ fontSize: "1.5rem" }} maxLength={2} />
                 <input autoFocus value={editName} onChange={(e) => setEditName(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) saveEdit(habit.id); if (e.key === "Escape") setEditingId(null); }} className="flex-1 min-w-0 bg-transparent text-foreground px-3 py-1.5 outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg" />
               </div>
             ) : (

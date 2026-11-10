@@ -149,7 +149,7 @@ export function ImportantDates() {
                 {editingId === entry.id ? (
                   <div className="flex flex-col gap-2 p-3 rounded-xl border-2 border-primary bg-input-background">
                     <div className="flex items-center gap-2">
-                      <input aria-label={d.emojiLabel} value={editEmoji} onChange={(e) => setEditEmoji(e.target.value)} className="w-10 flex-shrink-0 bg-transparent text-center outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg" style={{ fontSize: "1.5rem" }} maxLength={2} />
+                      <input aria-label={d.emojiLabel} value={editEmoji} onChange={(e) => setEditEmoji(e.target.value)} className="w-12 py-1.5 flex-shrink-0 bg-transparent text-center outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg" style={{ fontSize: "1.5rem" }} maxLength={2} />
                       <input autoFocus value={editName} onChange={(e) => setEditName(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") saveEdit(entry.id); if (e.key === "Escape") setEditingId(null); }} className="flex-1 min-w-0 bg-transparent text-foreground px-3 py-1.5 outline-none focus:ring-2 focus:ring-inset focus:ring-primary rounded-lg" />
                       <div className="flex items-center gap-0.5 flex-shrink-0">
                         <IconButton size="pill" tone="primary" onClick={() => saveEdit(entry.id)} style={{ fontSize: "0.78rem", fontWeight: 700 }} aria-label={`${d.saveEdit}: ${entry.name}`}><Check size={15} /></IconButton>

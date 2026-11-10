@@ -104,7 +104,7 @@ function EditableList({
                     if (e.key === "Enter") saveEdit();
                     if (e.key === "Escape") setEditingId(null);
                   }}
-                  className="flex-1 min-w-0 rounded-lg px-2 py-1 border border-primary bg-input-background text-foreground outline-none"
+                  className="flex-1 min-w-0 rounded-lg px-3 py-1 border border-primary bg-input-background text-foreground outline-none"
                   style={{ fontSize: "0.82rem" }}
                 />
                 <IconButton size="sm" tone="primary" onClick={saveEdit} aria-label={t.common.save}>
@@ -131,7 +131,7 @@ function EditableList({
           onChange={(e) => setNewText(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && submitAdd()}
           placeholder={addPlaceholder}
-          className="flex-1 min-w-0 rounded-lg px-2 py-1 border border-border bg-input-background text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
+          className="flex-1 min-w-0 rounded-lg px-3 py-1 border border-border bg-input-background text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
           style={{ fontSize: "0.82rem" }}
         />
         <IconButton size="sm" tone="default" onClick={submitAdd} aria-label={t.common.add}>

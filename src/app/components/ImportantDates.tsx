@@ -161,7 +161,7 @@ export function ImportantDates() {
                         type="date"
                         value={editDate}
                         onChange={(e) => setEditDate(e.target.value)}
-                        className="rounded-lg px-2 py-1.5 border border-border bg-input-background text-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+                        className="rounded-lg px-3 py-1.5 border border-border bg-input-background text-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
                         style={{ fontSize: "0.85rem" }}
                       />
                       <button

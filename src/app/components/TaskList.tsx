@@ -588,7 +588,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
                       if (e.key === "Enter") saveEdit(task.id);
                       if (e.key === "Escape") setEditingId(null);
                     }}
-                    className="flex-1 min-w-0 rounded-lg px-2 py-1 border border-primary bg-input-background text-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+                    className="flex-1 min-w-0 rounded-lg px-3 py-1 border border-primary bg-input-background text-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
                   />
                   <button
                     onClick={() => setRecurrenceModalOpen("edit")}
@@ -752,7 +752,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
                         setNewSubtaskDraft("");
                       }}
                       placeholder={t.tasks.addSubtaskPlaceholder}
-                      className="flex-1 min-w-0 rounded-lg px-2 py-1 border border-border bg-input-background text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+                      className="flex-1 min-w-0 rounded-lg px-3 py-1 border border-border bg-input-background text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
                       style={{ fontSize: "0.85rem" }}
                     />
                     <button
@@ -869,7 +869,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
                               if (e.key === "Enter") saveEdit(task.id);
                               if (e.key === "Escape") setEditingId(null);
                             }}
-                            className="flex-1 min-w-0 rounded-lg px-2 py-1 border border-primary bg-input-background text-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+                            className="flex-1 min-w-0 rounded-lg px-3 py-1 border border-primary bg-input-background text-foreground outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
                           />
                           <button
                             onClick={() => setRecurrenceModalOpen("edit")}

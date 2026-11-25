@@ -13,15 +13,15 @@
   --card-foreground: #2d2a26;
   --popover: #fefcf8;
   --popover-foreground: #2d2a26;
-  --primary: #456e5e;
+  --primary: #3f6555;
   --primary-foreground: #ffffff;
   --secondary: #eae4f7;
   --secondary-foreground: #3a2f5e;
   --muted: #ebe8e2;
-  --muted-foreground: #6b6560;
+  --muted-foreground: #5c5651;
   --accent: #c8b8e8;
   --accent-foreground: #3a2f5e;
-  --destructive: #c0392b;
+  --destructive: #b02e20;
   --destructive-foreground: #ffffff;
   --border: rgba(78, 124, 106, 0.18);
   --input: transparent;
@@ -33,7 +33,7 @@
   --toggle-track-off: #6b6560;
   --font-weight-medium: 600;
   --font-weight-normal: 400;
-  --ring: #456e5e;
+  --ring: #3f6555;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -51,7 +51,7 @@
   --green-text: #2d6b56;
   --purple-bg: #eae4f7;
   --purple-text: #3a2f5e;
-  --purple-vivid: #7b65c0;
+  --purple-vivid: #6a54ad;
   --purple-vivid-foreground: #ffffff;
   --yellow-bg: #fff0c8;
   --yellow-text: #7a5a00;
@@ -231,7 +231,6 @@
 
   button,
   [role="button"],
-  label[for],
   select,
   summary {
     cursor: pointer;

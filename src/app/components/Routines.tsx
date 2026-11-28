@@ -10,7 +10,7 @@ import { IconButton } from "./ui/IconButton";
 import { PictogramPicker } from "./ui/PictogramPicker";
 import { DONE_TEXT_OPACITY } from "../lib/uiConstants";
 import {
-  isTaskScheduledToday,
+  isTaskOnTodaysList,
   hasPrepContent,
   emptyPrep,
   TEN_H_KEYS,
@@ -136,7 +136,7 @@ function SectionPanel({
   // making the weekday choice made in the Tasks tab appear to have no effect here.
   const isScheduledToday = (item: CustomItem) => {
     const task = linkedTask(item);
-    return !task || isTaskScheduledToday(task, today);
+    return !task || isTaskOnTodaysList(task, today);
   };
   const visibleItems = customItems.filter(isScheduledToday);
 

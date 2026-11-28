@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { MotionConfig } from "motion/react";
 import { MoodCheck } from "./components/MoodCheck";
-import { TaskList, type Task, isTaskScheduledToday } from "./components/TaskList";
+import { TaskList, type Task, isTaskOnTodaysList, rollOverRecurringTask } from "./components/TaskList";
 import { Routines } from "./components/Routines";
 import { NowNextBanner } from "./components/NowNextBanner";
 import { HabitTracker, type Habit } from "./components/HabitTracker";
@@ -277,27 +277,13 @@ export default function App() {
   // changed before you got to it. Recurring tasks are never removed: "daily" ones reset
   // to undone every rollover, "weekly" ones only reset on their chosen weekday(s) (and,
   // if set, only every Nth week), and "monthly" ones only reset on their chosen day(s)-of-month.
+  // A recurring task whose day passed uncompleted is carried over (see rollOverRecurringTask).
   useEffect(() => {
     if (tasksDate !== today) {
       setTasks((prev) =>
         prev
           .filter((task) => !task.done || task.recurrence)
-          .map((task) => {
-            if (!task.recurrence) return task;
-            // Drop yesterday-or-earlier "delete just today" entries — only today's (if any)
-            // is ever meaningful, so this keeps the array from growing forever.
-            const prunedSkips = task.skippedDates?.filter((d) => d >= today);
-            const pruned = prunedSkips?.length !== task.skippedDates?.length
-              ? { ...task, skippedDates: prunedSkips }
-              : task;
-            if (!pruned.done) return pruned;
-            if (!isTaskScheduledToday(pruned, today)) return pruned;
-            return {
-              ...pruned,
-              done: false,
-              subtasks: pruned.subtasks?.map((s) => ({ ...s, done: false })),
-            };
-          }),
+          .map((task) => (task.recurrence ? rollOverRecurringTask(task, tasksDate, today) : task)),
       );
       setTasksDate(today);
     }
@@ -751,7 +737,7 @@ export default function App() {
     );
   }
 
-  const tasksLeft = tasks.filter((task) => isTaskScheduledToday(task, today) && !task.done).length;
+  const tasksLeft = tasks.filter((task) => isTaskOnTodaysList(task, today) && !task.done).length;
 
   const growthStageKey = getTodaysGrowthStageKey(habitsDone, habitsTotal);
 

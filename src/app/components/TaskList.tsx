@@ -65,6 +65,10 @@ export interface Task {
   // series keeps recurring, but these specific dates are skipped as if never scheduled.
   // Stale (past) entries are pruned at rollover in App.tsx so this can't grow forever.
   skippedDates?: string[];
+  // Set at rollover when a recurring task's day passed without being completed: the date
+  // that was missed. Keeps the task on today's list until it's completed, skipped, or its
+  // next scheduled day arrives. Stays set for the rest of the day it's completed on.
+  carriedOverFrom?: string;
   // Optional breakdown for a task that needs more specificity than one checkbox covers —
   // same pattern as Routine steps' sub-steps. Independent of the parent task's own done
   // state, so checking sub-steps doesn't auto-complete the parent.
@@ -105,6 +109,57 @@ export function isTaskScheduledToday(task: Task, todayStr: string): boolean {
     return ((diff % interval) + interval) % interval === 0;
   }
   return task.monthlyDays?.includes(today.getDate()) ?? false;
+}
+
+export function isTaskOnTodaysList(task: Task, todayStr: string): boolean {
+  if (isTaskScheduledToday(task, todayStr)) return true;
+  return !!task.recurrence && !!task.carriedOverFrom && !task.skippedDates?.includes(todayStr);
+}
+
+const toDateKey = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+// The latest scheduled date from `fromStr` up to, but not including, `todayStr`.
+function lastScheduledBefore(task: Task, fromStr: string, todayStr: string): string | null {
+  const cursor = new Date(`${todayStr}T00:00:00`);
+  for (let i = 0; i < 366; i += 1) {
+    cursor.setDate(cursor.getDate() - 1);
+    const key = toDateKey(cursor);
+    if (key < fromStr) return null;
+    if (isTaskScheduledToday(task, key)) return key;
+  }
+  return null;
+}
+
+// Moves a recurring task from the last day the app saw (`previous`) to `today`.
+export function rollOverRecurringTask(task: Task, previous: string | null, today: string): Task {
+  // A completed task has already covered `previous`, so only later days can be missed.
+  let from = previous;
+  if (previous && task.done) {
+    const dayAfter = new Date(`${previous}T00:00:00`);
+    dayAfter.setDate(dayAfter.getDate() + 1);
+    from = toDateKey(dayAfter);
+  }
+  // Must be worked out before old skipped dates are pruned, so a skipped day isn't "missed".
+  const missed = from && from < today ? lastScheduledBefore(task, from, today) : null;
+
+  const skips = task.skippedDates?.filter((d) => d >= today);
+  const next: Task = skips?.length !== task.skippedDates?.length ? { ...task, skippedDates: skips } : { ...task };
+  const reset = () => {
+    next.done = false;
+    if (next.subtasks) next.subtasks = next.subtasks.map((s) => ({ ...s, done: false }));
+  };
+
+  if (isTaskScheduledToday(next, today)) {
+    delete next.carriedOverFrom;
+    if (next.done) reset();
+  } else if (missed) {
+    if (next.done) reset();
+    next.carriedOverFrom = missed;
+  } else if (next.done) {
+    delete next.carriedOverFrom;
+  }
+  return next;
 }
 
 function nextScheduledDate(task: Task, fromDate: string): string | null {
@@ -311,7 +366,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
   // show again until the series naturally schedules it in the future) without touching
   // the recurrence rule itself.
   const skipToday = (id: number) =>
-    setTasks((prev) => prev.map((task) => (task.id === id ? { ...task, skippedDates: [...(task.skippedDates ?? []), today] } : task)));
+    setTasks((prev) => prev.map((task) => (task.id === id ? { ...task, skippedDates: [...(task.skippedDates ?? []), today], carriedOverFrom: undefined } : task)));
 
   // Deleting a recurring task removes the whole series, not just today's occurrence —
   // easy to do by accident when you're really just trying to clear a completed item.
@@ -347,10 +402,17 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
       weeklyAnchorDate: editRecurrence === "weekly" ? editStartDate : undefined,
       monthlyDays: editRecurrence === "monthly" ? editMonthlyDays : undefined,
     };
+    // A changed schedule makes the old missed date meaningless; a renamed task keeps it.
+    const scheduleKey = (x: Partial<Task>) =>
+      JSON.stringify([x.recurrence, x.recurrenceStartDate, x.weeklyWeekdays, x.weeklyIntervalWeeks ?? 1, x.monthlyDays]);
+    const keepCarry = (task: Task) =>
+      scheduleKey(task) === scheduleKey({ ...recurrenceFields, recurrenceStartDate: task.recurrenceStartDate && recurrenceFields.recurrenceStartDate })
+        ? task.carriedOverFrom
+        : undefined;
     setTasks((prev) =>
       prev.map((task) =>
         task.id === id
-          ? { ...task, text, ...recurrenceFields, prep: hasPrepContent(editPrep) ? editPrep : undefined }
+          ? { ...task, text, ...recurrenceFields, carriedOverFrom: keepCarry(task), prep: hasPrepContent(editPrep) ? editPrep : undefined }
           : task,
       ),
     );
@@ -444,8 +506,8 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
 
   // Split off weekly/monthly tasks that aren't scheduled for today — they stay in storage
   // (and stay editable/deletable below) but don't clutter today's list looking like they're due.
-  const todayTasks = tasks.filter((task) => isTaskScheduledToday(task, today));
-  const otherRecurringTasks = tasks.filter((task) => !isTaskScheduledToday(task, today));
+  const todayTasks = tasks.filter((task) => isTaskOnTodaysList(task, today));
+  const otherRecurringTasks = tasks.filter((task) => !isTaskOnTodaysList(task, today));
 
   const remaining = todayTasks.filter((task) => !task.done).length;
 
@@ -644,6 +706,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
                     >
                       <Repeat size={10} aria-hidden="true" />
                       {recurrenceBadge(task.recurrence)}
+                      {task.carriedOverFrom && ` · ${t.tasks.carriedOver}`}
                     </span>
                   )}
                 </div>

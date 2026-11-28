@@ -3,7 +3,7 @@ import { useLang } from "../i18n/LangContext";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useToday } from "../hooks/useToday";
 import { SECTION_KEYS, SECTION_ICONS, type CustomMap, type CustomItem, type SectionKey } from "./Routines";
-import { isTaskScheduledToday, type Task } from "./TaskList";
+import { isTaskOnTodaysList, type Task } from "./TaskList";
 
 interface Props {
   tasks: Task[];
@@ -40,7 +40,7 @@ export function NowNextBanner({ tasks }: Props) {
   const isScheduledToday = (item: CustomItem) => {
     if (item.linkedTaskId == null) return true;
     const linked = tasks.find((tsk) => tsk.id === item.linkedTaskId);
-    return !linked || isTaskScheduledToday(linked, today);
+    return !linked || isTaskOnTodaysList(linked, today);
   };
 
   const allSteps: FlatStep[] = SECTION_KEYS.flatMap((sectionKey) =>

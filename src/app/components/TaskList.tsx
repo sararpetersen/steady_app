@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import { useLang } from "../i18n/LangContext";
 import { useToday } from "../hooks/useToday";
 import { Reorder } from "motion/react";
@@ -6,7 +6,6 @@ import { Plus, X, CheckCircle2, Check, Pencil, Repeat, ChevronDown, ChevronUp, L
 import { ReorderRow } from "./ui/ReorderRow";
 import { IconButton } from "./ui/IconButton";
 import { AnimatedCollapse } from "./AnimatedCollapse";
-import { DONE_TEXT_OPACITY } from "../lib/uiConstants";
 
 export type TaskRecurrence = "daily" | "weekly" | "monthly";
 
@@ -524,7 +523,6 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
       let i = 0;
       return prev.map((task) => (reorderedIds.has(task.id) ? next[i++] : task));
     });
-  const firstCompletedIndex = sortedTasks.findIndex((task) => task.done);
 
   const weekdaysBadge = (days: number[] | undefined) => (days ?? []).map((d) => t.tasks.weekdaysAbbr[d]).join(", ");
 
@@ -590,20 +588,25 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
         </p>
       )}
 
-      <Reorder.Group axis="y" values={sortedTasks} onReorder={reorderToday} className="space-y-2 mb-4">
-        {sortedTasks.map((task, index) => (
-          <div key={task.id}>
-            {task.done && index === firstCompletedIndex && (
-              <p
+      {/* Open and completed tasks are separate lists, so the "Completed" heading doesn't
+          have to sit inside a list and break its structure for screen readers. */}
+      {[sortedTasks.filter((task) => !task.done), sortedTasks.filter((task) => task.done)].map((group, groupIndex) =>
+        group.length === 0 ? null : (
+          <Fragment key={groupIndex}>
+            {groupIndex === 1 && (
+              <h3
                 className="text-muted-foreground"
                 style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", margin: "12px 0 8px 4px" }}
               >
                 {t.tasks.completedHeading}
-              </p>
+              </h3>
             )}
+            <Reorder.Group axis="y" values={group} onReorder={reorderToday} className="space-y-2 mb-4">
+              {group.map((task) => (
             <ReorderRow
+              key={task.id}
               value={task}
-              values={sortedTasks}
+              values={group}
               onReorder={reorderToday}
               moveUpLabel={t.common.moveUp}
               moveDownLabel={t.common.moveDown}
@@ -693,7 +696,6 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
                     style={{
                       color: task.done ? "var(--green-text)" : "var(--foreground)",
                       textDecoration: task.done ? "line-through" : "none",
-                      opacity: task.done ? DONE_TEXT_OPACITY : 1,
                     }}
                   >
                     {task.text}
@@ -788,7 +790,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
                       </button>
                       <span
                         className="flex-1 min-w-0 truncate"
-                        style={{ fontSize: "0.88rem", textDecoration: sub.done ? "line-through" : "none", opacity: sub.done ? DONE_TEXT_OPACITY : 1 }}
+                        style={{ fontSize: "0.88rem", textDecoration: sub.done ? "line-through" : "none" }}
                       >
                         {sub.text}
                       </span>
@@ -857,7 +859,6 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
                           fontSize: "0.88rem",
                           color: "var(--muted-foreground)",
                           textDecoration: sub.done ? "line-through" : "none",
-                          opacity: sub.done ? DONE_TEXT_OPACITY : 1,
                         }}
                       >
                         {sub.text}
@@ -877,9 +878,11 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
                 </div>
               )}
             </ReorderRow>
-          </div>
-        ))}
-      </Reorder.Group>
+              ))}
+            </Reorder.Group>
+          </Fragment>
+        ),
+      )}
 
       {todayTasks.length > 0 && remaining === 0 && (
         <div className="rounded-xl px-4 py-3 flex items-center gap-3 mb-4" style={{ backgroundColor: "var(--orange-bg)" }}>

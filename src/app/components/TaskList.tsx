@@ -533,6 +533,15 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
     return recurrenceLabel(task.recurrence);
   };
 
+  // A weekday name is only unambiguous within the past week; older misses get a date.
+  const missedDayLabel = (date: string) => {
+    const missed = new Date(`${date}T00:00:00`);
+    const daysAgo = Math.round((todayDate.getTime() - missed.getTime()) / 86400000);
+    return daysAgo < 7
+      ? t.tasks.weekdaysAbbr[missed.getDay()]
+      : new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(missed);
+  };
+
   const dueBadge = (task: Task) => {
     const next = nextScheduledDate(task, today);
     const nextLabel = next ? formatDueDate(next) : "";
@@ -708,7 +717,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
                     >
                       <Repeat size={10} aria-hidden="true" />
                       {recurrenceBadge(task.recurrence)}
-                      {task.carriedOverFrom && ` · ${t.tasks.carriedOver}`}
+                      {task.carriedOverFrom && ` · ${t.tasks.carriedOverFrom(missedDayLabel(task.carriedOverFrom))}`}
                     </span>
                   )}
                 </div>

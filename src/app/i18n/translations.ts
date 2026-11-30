@@ -438,7 +438,7 @@ const en = {
     increaseInterval: "Repeat more often",
     firstDueLabel: "First due date",
     nextOccurrenceLabel: "Next",
-    carriedOver: "Carried over",
+    carriedOverFrom: (day: string) => `Carried over from ${day}`,
     intervalWeeksLabel: "Number of weeks",
     deleteRecurringConfirm: "This is a recurring task – deleting it removes the whole series, not just today's. Delete it forever?",
     deleteRecurringYes: "Delete forever",
@@ -1413,7 +1413,7 @@ const da: typeof en = {
     increaseInterval: "Gentag oftere",
     firstDueLabel: "Første forfaldsdato",
     nextOccurrenceLabel: "Næste",
-    carriedOver: "Overført",
+    carriedOverFrom: (day: string) => `Overført fra ${day}`,
     intervalWeeksLabel: "Antal uger",
     deleteRecurringConfirm:
       "Dette er en gentagen opgave – hvis du sletter den, forsvinder hele opgaven, ikke kun dagens. Vil du slette den permanent?",

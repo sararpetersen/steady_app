@@ -59,8 +59,10 @@ function ToggleRow({ label, description, value, onChange, disabled }: {
 }) {
   return (
     <button
-      onClick={() => onChange(!value)}
-      disabled={disabled}
+      // aria-disabled rather than disabled: a locked row stays reachable by keyboard, so
+      // screen readers can still read the description explaining why it's locked.
+      onClick={() => { if (!disabled) onChange(!value); }}
+      aria-disabled={disabled || undefined}
       className={`w-full flex items-center justify-between rounded-xl px-4 py-3 border-2 ${disabled ? "" : "hover:opacity-85"}`}
       style={{
         backgroundColor: value ? "var(--green-bg)" : "var(--surface-1)",

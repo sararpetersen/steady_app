@@ -469,6 +469,7 @@ function SectionPanel({
     <div className="rounded-2xl border border-border overflow-hidden">
       <button
         onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
         className="w-full flex items-center gap-2 sm:gap-3 p-3 sm:p-4 text-left hover:opacity-90"
         style={{ backgroundColor: SECTION_COLOR_VARS[sectionKey], transition: "opacity 0.15s" }}
       >
@@ -492,7 +493,7 @@ function SectionPanel({
             {doneCount}/{allIds.length}
           </span>
         )}
-        {open ? <ChevronUp size={18} className="text-muted-foreground" /> : <ChevronDown size={18} className="text-muted-foreground" />}
+        {open ? <ChevronUp size={18} aria-hidden="true" className="text-muted-foreground" /> : <ChevronDown size={18} aria-hidden="true" className="text-muted-foreground" />}
       </button>
 
       <AnimatedCollapse open={open}>

@@ -501,7 +501,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
   };
   const modalNextDate = nextScheduledDate(modalTask, today);
   const formatDueDate = (date: string) =>
-    new Intl.DateTimeFormat(undefined, { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${date}T00:00:00`));
+    new Intl.DateTimeFormat(t.dateLocale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${date}T00:00:00`));
 
   // Split off weekly/monthly tasks that aren't scheduled for today — they stay in storage
   // (and stay editable/deletable below) but don't clutter today's list looking like they're due.
@@ -539,7 +539,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
     const daysAgo = Math.round((todayDate.getTime() - missed.getTime()) / 86400000);
     return daysAgo < 7
       ? t.tasks.weekdaysAbbr[missed.getDay()]
-      : new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(missed);
+      : new Intl.DateTimeFormat(t.dateLocale, { day: "numeric", month: "short" }).format(missed);
   };
 
   const dueBadge = (task: Task) => {
@@ -918,6 +918,7 @@ export function TaskList({ tasks, setTasks, nextId, setNextId }: Props) {
         <div className="rounded-xl border border-border overflow-hidden mb-4">
           <button
             onClick={() => setOtherOpen((o) => !o)}
+            aria-expanded={otherOpen}
             className="w-full flex items-center justify-between px-3 py-2.5 hover:bg-muted text-left"
             style={{ transition: "background-color 0.15s" }}
           >

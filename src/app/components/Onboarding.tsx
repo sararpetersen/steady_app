@@ -577,6 +577,7 @@ export function Onboarding({ onComplete, onSkip, isGuest, onRegister, onPhotoCha
                           setSignUpOpen((o) => !o);
                           setSignUpError("");
                         }}
+                        aria-expanded={signUpOpen}
                         className="w-full flex items-center justify-between px-4 py-3 text-left hover:opacity-85"
                         style={{ transition: "opacity 0.15s" }}
                       >
